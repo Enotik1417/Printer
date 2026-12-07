@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\MoonShine\Resources\Ticket;
 
 use App\MoonShine\Resources\Employees\EmployeesResourcePage;
+use App\MoonShine\Resources\CartridgeInstallations\CartridgeInstallationsResource;
 use App\MoonShine\Resources\Printer\PrinterResource;
 use MoonShine\Contracts\UI\ActionButtonContract;
 use MoonShine\Contracts\UI\ComponentContract;

@@ -2,25 +2,27 @@
 
 declare(strict_types=1);
 
-namespace App\MoonShine\Resources\Cartridge\Pages;
+namespace App\MoonShine\Resources\CartridgeInstallations;
 
 use App\MoonShine\Resources\Cartridge\CartridgeResource;
+use App\MoonShine\Resources\Printer\PrinterResource;
 use MoonShine\Contracts\UI\ActionButtonContract;
 use MoonShine\Contracts\UI\ComponentContract;
 use MoonShine\Contracts\UI\FieldContract;
+use MoonShine\Laravel\Fields\Relationships\BelongsTo;
 use MoonShine\Laravel\Pages\Crud\IndexPage;
 use MoonShine\Support\AlpineJs;
 use MoonShine\Support\Enums\JsEvent;
 use MoonShine\Support\ListOf;
 use MoonShine\UI\Components\ActionButton;
+use MoonShine\UI\Fields\Date;
 use MoonShine\UI\Fields\ID;
-use MoonShine\UI\Fields\Text;
 use Throwable;
 
 /**
- * @extends IndexPage<CartridgeResource>
+ * @extends IndexPage<CartridgeInstallationsResource>
  */
-class CartridgeIndexPage extends IndexPage
+class CartridgeInstallationsIndexPage extends IndexPage
 {
     /**
      * @return list<ComponentContract|FieldContract>
@@ -29,11 +31,10 @@ class CartridgeIndexPage extends IndexPage
     {
         return [
             ID::make()->sortable(),
-            Text::make('Бренд', 'brand'),
-            Text::make('Модель', 'model'),
-            Text::make('Серийный номер', 'serial_number'),
-            Text::make('Статус', 'status'),
-            Text::make('Состояние', 'condition_status'),
+            BelongsTo::make('Принтер', 'printer', 'serial_number', PrinterResource::class),
+            BelongsTo::make('Картридж', 'cartridge', 'serial_number', CartridgeResource::class),
+            Date::make('Дата установки', 'installed_at')->format('d.m.Y H:i')->sortable(),
+            Date::make('Дата снятия', 'removed_at')->format('d.m.Y H:i')->sortable(),
         ];
     }
 

@@ -15,7 +15,6 @@ use MoonShine\UI\Components\FormBuilder;
 use MoonShine\UI\Components\Layout\Box;
 use MoonShine\UI\Fields\ID;
 use MoonShine\UI\Fields\Number;
-use MoonShine\UI\Fields\Password;
 use MoonShine\UI\Fields\Select;
 use MoonShine\UI\Fields\Text;
 use Throwable;
@@ -35,12 +34,8 @@ class EmployeesFromPage extends FormPage
                 ID::make(),
                 Text::make('Логин', 'login')
                     ->required(),
-                Password::make('Пароль', 'password')
-                    ->when(
-                        fn () => $this->getItem()?->getKey() === null,
-                        fn (Password $field) => $field->required(),
-                        fn (Password $field) => $field->nullable()
-                    ),
+                Text::make('Пароль', 'password')
+                    ->required(),
                 Text::make('ФИО', 'full_name')
                     ->required(),
                 Select::make('Роль', 'role')
@@ -77,12 +72,7 @@ class EmployeesFromPage extends FormPage
                 'max:100',
                 Rule::unique('employees', 'login')->ignore($item->getKey()),
             ],
-            'password' => [
-                $item->getKey() ? 'nullable' : 'required',
-                'string',
-                'min:6',
-                'max:255',
-            ],
+            'password' => ['required', 'string', 'min:6', 'max:255'],
             'full_name' => ['required', 'string', 'max:255'],
             'role' => ['required', 'in:user,specialist'],
             'office' => ['required', 'string', 'max:50'],

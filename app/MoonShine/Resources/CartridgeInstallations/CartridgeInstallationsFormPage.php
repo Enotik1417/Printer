@@ -2,27 +2,27 @@
 
 declare(strict_types=1);
 
-namespace App\MoonShine\Resources\Cartridge\Pages;
+namespace App\MoonShine\Resources\CartridgeInstallations;
 
 use App\MoonShine\Resources\Cartridge\CartridgeResource;
-use Illuminate\Validation\Rule;
+use App\MoonShine\Resources\Printer\PrinterResource;
 use MoonShine\Contracts\Core\TypeCasts\DataWrapperContract;
 use MoonShine\Contracts\UI\ComponentContract;
 use MoonShine\Contracts\UI\FieldContract;
 use MoonShine\Contracts\UI\FormBuilderContract;
+use MoonShine\Laravel\Fields\Relationships\BelongsTo;
 use MoonShine\Laravel\Pages\Crud\FormPage;
 use MoonShine\Support\ListOf;
 use MoonShine\UI\Components\FormBuilder;
 use MoonShine\UI\Components\Layout\Box;
+use MoonShine\UI\Fields\Date;
 use MoonShine\UI\Fields\ID;
-use MoonShine\UI\Fields\Select;
-use MoonShine\UI\Fields\Text;
 use Throwable;
 
 /**
- * @extends FormPage<CartridgeResource>
+ * @extends FormPage<CartridgeInstallationsResource>
  */
-class CartridgeFormPage extends FormPage
+class CartridgeInstallationsFormPage extends FormPage
 {
     /**
      * @return list<ComponentContract|FieldContract>
@@ -32,26 +32,16 @@ class CartridgeFormPage extends FormPage
         return [
             Box::make([
                 ID::make(),
-                Text::make('Бренд', 'brand')
+                BelongsTo::make('Принтер', 'printer', 'serial_number', PrinterResource::class)
                     ->required(),
-                Text::make('Модель', 'model')
+                BelongsTo::make('Картридж', 'cartridge', 'serial_number', CartridgeResource::class)
                     ->required(),
-                Text::make('Серийный номер', 'serial_number')
+                Date::make('Дата установки', 'installed_at')
+                    ->withTime()
                     ->required(),
-                Select::make('Статус', 'status')
-                    ->options([
-                        'in_stock' => 'На складе (in_stock)',
-                        'occupied' => 'Занят (occupied)',
-                    ])
-                    ->default('in_stock')
-                    ->required(),
-                Select::make('Состояние', 'condition_status')
-                    ->options([
-                        'working' => 'Рабочий (working)',
-                        'broken' => 'Сломан (broken)',
-                    ])
-                    ->default('working')
-                    ->required(),
+                Date::make('Дата снятия', 'removed_at')
+                    ->withTime()
+                    ->nullable(),
             ]),
         ];
     }
@@ -69,16 +59,10 @@ class CartridgeFormPage extends FormPage
     protected function rules(DataWrapperContract $item): array
     {
         return [
-            'brand' => ['required', 'string', 'max:100'],
-            'model' => ['required', 'string', 'max:100'],
-            'serial_number' => [
-                'required',
-                'string',
-                'max:100',
-                Rule::unique('cartridges', 'serial_number')->ignore($item->getKey()),
-            ],
-            'status' => ['required', 'in:occupied,in_stock'],
-            'condition_status' => ['required', 'in:working,broken'],
+            'printer_id'   => ['required', 'integer', 'exists:printers,id'],
+            'cartridge_id' => ['required', 'integer', 'exists:cartridges,id'],
+            'installed_at' => ['required', 'date'],
+            'removed_at'   => ['nullable', 'date', 'after_or_equal:installed_at'],
         ];
     }
 

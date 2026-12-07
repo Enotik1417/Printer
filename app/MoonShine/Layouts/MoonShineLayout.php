@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\MoonShine\Layouts;
 
 use App\MoonShine\Resources\Employees\EmployeesResourcePage;
+use App\MoonShine\Resources\CartridgeInstallations\CartridgeInstallationsResource;
 use App\MoonShine\Resources\Ticket\TicketResource;
 use App\MoonShine\Resources\Cartridge\CartridgeResource;
 use App\MoonShine\Resources\Printer\PrinterResource;
@@ -37,6 +38,7 @@ final class MoonShineLayout extends AppLayout
         MenuItem::make(CartridgeResource::class, 'Cartridge'),
         MenuItem::make(EmployeesResourcePage::class, 'Employees'),
         MenuItem::make(TicketResource::class, 'Ticket'),
+        MenuItem::make(CartridgeInstallationsResource::class, 'CartridgeInstallations'),
     ];
 }
 

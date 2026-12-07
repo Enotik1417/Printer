@@ -2,23 +2,20 @@
 
 declare(strict_types=1);
 
-namespace App\MoonShine\Resources\Cartridge;
+namespace App\MoonShine\Resources\CartridgeInstallations;
 
-use App\Models\Cartridges;
-use App\MoonShine\Resources\Cartridge\Pages\CartridgeDetailPage;
-use App\MoonShine\Resources\Cartridge\Pages\CartridgeFormPage;
-use App\MoonShine\Resources\Cartridge\Pages\CartridgeIndexPage;
+use App\Models\CartridgeInstallation;
 use MoonShine\Contracts\Core\PageContract;
 use MoonShine\Laravel\Resources\ModelResource;
 
 /**
- * @extends ModelResource<Cartridges, CartridgeIndexPage, CartridgeFormPage, CartridgeDetailPage>
+ * @extends ModelResource<CartridgeInstallation, CartridgeInstallationsIndexPage, CartridgeInstallationsFormPage, CartridgeInstallationsDetailPage>
  */
-class CartridgeResource extends ModelResource
+class CartridgeInstallationsResource extends ModelResource
 {
-    protected string $model = Cartridges::class;
+    protected string $model = CartridgeInstallation::class;
 
-    protected string $title = 'Cartridge';
+    protected string $title = 'Installations';
 
     /**
      * @return list<class-string<PageContract>>
@@ -26,9 +23,9 @@ class CartridgeResource extends ModelResource
     protected function pages(): array
     {
         return [
-            CartridgeIndexPage::class,
-            CartridgeFormPage::class,
-            CartridgeDetailPage::class,
+            CartridgeInstallationsIndexPage::class,
+            CartridgeInstallationsFormPage::class,
+            CartridgeInstallationsDetailPage::class,
         ];
     }
 }

@@ -2,22 +2,24 @@
 
 declare(strict_types=1);
 
-namespace App\MoonShine\Resources\Cartridge\Pages;
+namespace App\MoonShine\Resources\CartridgeInstallations;
 
 use App\MoonShine\Resources\Cartridge\CartridgeResource;
+use App\MoonShine\Resources\Printer\PrinterResource;
 use MoonShine\Contracts\UI\ComponentContract;
 use MoonShine\Contracts\UI\FieldContract;
+use MoonShine\Laravel\Fields\Relationships\BelongsTo;
 use MoonShine\Laravel\Pages\Crud\DetailPage;
 use MoonShine\Support\ListOf;
 use MoonShine\UI\Components\Table\TableBuilder;
+use MoonShine\UI\Fields\Date;
 use MoonShine\UI\Fields\ID;
-use MoonShine\UI\Fields\Text;
 use Throwable;
 
 /**
- * @extends DetailPage<CartridgeResource>
+ * @extends DetailPage<CartridgeInstallationsResource>
  */
-class CartridgeDetailPage extends DetailPage
+class CartridgeInstallationsDetailPage extends DetailPage
 {
     /**
      * @return list<FieldContract>
@@ -26,11 +28,10 @@ class CartridgeDetailPage extends DetailPage
     {
         return [
             ID::make(),
-            Text::make('Бренд', 'brand'),
-            Text::make('Модель', 'model'),
-            Text::make('Серийный номер', 'serial_number'),
-            Text::make('Статус', 'status'),
-            Text::make('Состояние', 'condition_status'),
+            BelongsTo::make('РџСЂРёРЅС‚РµСЂ', 'printer', 'serial_number', PrinterResource::class),
+            BelongsTo::make('РљР°СЂС‚СЂРёРґР¶', 'cartridge', 'serial_number', CartridgeResource::class),
+            Date::make('Р”Р°С‚Р° СѓСЃС‚Р°РЅРѕРІРєРё', 'installed_at')->format('d.m.Y H:i'),
+            Date::make('Р”Р°С‚Р° СЃРЅСЏС‚РёСЏ', 'removed_at')->format('d.m.Y H:i'),
         ];
     }
 

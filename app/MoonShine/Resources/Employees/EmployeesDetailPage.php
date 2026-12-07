@@ -22,19 +22,18 @@ class EmployeesDetailPage extends DetailPage
     /**
      * @return list<FieldContract>
      */
- protected function fields(): iterable
-{
-    return [
-        ID::make(),
-        Text::make('Логин', 'login'),
-        Text::make('Пароль', 'password'),
-        Text::make('ФИО', 'full_name'),
-        Text::make('Роль', 'role'),
-        Text::make('Офис / Кабинет', 'office'),
-        Number::make('Номер рабочего места', 'workplace_number'),
-    ];
-}
-
+    protected function fields(): iterable
+    {
+        return [
+            ID::make(),
+            Text::make('Логин', 'login'),
+            Text::make('Пароль', 'password'),
+            Text::make('ФИО', 'full_name'),
+            Text::make('Роль', 'role'),
+            Text::make('Офис / Кабинет', 'office'),
+            Number::make('Номер рабочего места', 'workplace_number'),
+        ];
+    }
 
     protected function buttons(): ListOf
     {

@@ -27,8 +27,16 @@ class Employee extends Model
     protected function casts(): array
     {
         return [
-            'password' => 'hashed',
             'workplace_number' => 'integer',
         ];
+    }
+
+    protected static function booted(): void
+    {
+        static::updating(function (Employee $employee) {
+            if (empty($employee->password)) {
+                $employee->password = $employee->getOriginal('password');
+            }
+        });
     }
 }

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Providers;
 
 use App\MoonShine\Resources\Cartridge\CartridgeResource;
+use App\MoonShine\Resources\CartridgeInstallations\CartridgeInstallationsResource;
 use App\MoonShine\Resources\Employees\EmployeesResourcePage;
 use App\MoonShine\Resources\MoonShineUser\MoonShineUserResource;
 use App\MoonShine\Resources\MoonShineUserRole\MoonShineUserRoleResource;
@@ -29,6 +30,7 @@ class MoonShineServiceProvider extends ServiceProvider
                 CartridgeResource::class,
                 EmployeesResourcePage::class,
                 TicketResource::class,
+                CartridgeInstallationsResource::class,
             ])
             ->pages([
                 ...$core->getConfig()->getPages(),
