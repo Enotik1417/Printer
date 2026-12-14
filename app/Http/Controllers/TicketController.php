@@ -3,7 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Ticket;
-use Illuminate\Http\Request;
+use App\Http\Requests\Ticket\StoreTicketRequest;
+use App\Http\Requests\Ticket\UpdateTicketRequest;
 
 class TicketController extends Controller
 {
@@ -23,7 +24,7 @@ class TicketController extends Controller
         ]);
     }
 
-    public function store(Request $request)
+    public function store(StoreTicketRequest $request)
     {
         $validated = $request->validate([
             'applicant_id'           => 'required|integer|exists:employees,id',
@@ -69,7 +70,7 @@ class TicketController extends Controller
         ]);
     }
 
-    public function update(Request $request, string $id)
+    public function update(UpdateTicketRequest $request, string $id)
     {
         $ticket = Ticket::find($id);
 
@@ -99,7 +100,7 @@ class TicketController extends Controller
         ]);
     }
 
-    public function patch(Request $request, string $id)
+    public function patch(UpdateTicketRequest $request, string $id)
     {
         $ticket = Ticket::find($id);
 
@@ -136,4 +137,3 @@ class TicketController extends Controller
         return response()->noContent();
     }
 }
-    

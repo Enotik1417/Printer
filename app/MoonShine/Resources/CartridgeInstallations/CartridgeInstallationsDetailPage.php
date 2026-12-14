@@ -81,5 +81,5 @@ class CartridgeInstallationsDetailPage extends DetailPage
         return [
             ...parent::bottomLayer(),
         ];
-    }
+    }   
 }

@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\MoonShine\Resources\Printer\Pages;
 
 use App\MoonShine\Resources\Printer\PrinterResource;
-use Illuminate\Database\Eloquent\Model;
 use MoonShine\Contracts\UI\ActionButtonContract;
 use MoonShine\Contracts\UI\ComponentContract;
 use MoonShine\Contracts\UI\FieldContract;
@@ -47,18 +46,23 @@ class PrinterIndexPage extends IndexPage
             ->add(
                 ActionButton::make('Обновить', '#')
                     ->dispatchEvent(
-                        AlpineJs::event(JsEvent::TABLE_UPDATED, $this->getListComponentName())
+                        AlpineJs::event(
+                            JsEvent::TABLE_UPDATED,
+                            $this->getListComponentName()
+                        )
                     )
             );
     }
 
-    protected function modifyCreateButton(ActionButtonContract $button): ActionButtonContract
-    {
+    protected function modifyCreateButton(
+        ActionButtonContract $button
+    ): ActionButtonContract {
         return $button->error();
     }
 
-    protected function modifyFiltersButton(ActionButtonContract $button): ActionButtonContract
-    {
+    protected function modifyFiltersButton(
+        ActionButtonContract $button
+    ): ActionButtonContract {
         return $button->error();
     }
 
@@ -66,34 +70,32 @@ class PrinterIndexPage extends IndexPage
     {
         return parent::buttons()
             ->prepend(
-                ActionButton::make(
-                    'Карточка принтера',
-                    fn (Model $item) => '/printers/info?id=' . $item->getKey()
-                )
-            )
-            ->prepend(
                 ActionButton::make('Массовое действие', '/printers/bulk')
                     ->bulk()
             );
     }
 
-    protected function modifyDetailButton(ActionButtonContract $button): ActionButtonContract
-    {
+    protected function modifyDetailButton(
+        ActionButtonContract $button
+    ): ActionButtonContract {
         return $button->warning();
     }
 
-    protected function modifyEditButton(ActionButtonContract $button): ActionButtonContract
-    {
+    protected function modifyEditButton(
+        ActionButtonContract $button
+    ): ActionButtonContract {
         return $button->icon('pencil-square');
     }
 
-    protected function modifyDeleteButton(ActionButtonContract $button): ActionButtonContract
-    {
+    protected function modifyDeleteButton(
+        ActionButtonContract $button
+    ): ActionButtonContract {
         return $button->icon('x-mark');
     }
 
-    protected function modifyMassDeleteButton(ActionButtonContract $button): ActionButtonContract
-    {
+    protected function modifyMassDeleteButton(
+        ActionButtonContract $button
+    ): ActionButtonContract {
         return $button->icon('x-mark');
     }
 

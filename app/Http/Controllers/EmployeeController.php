@@ -3,7 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Employee;
-use Illuminate\Http\Request;
+use App\Http\Requests\Employee\StoreEmployeeRequest;
+use App\Http\Requests\Employee\UpdateEmployeeRequest;
 
 class EmployeeController extends Controller
 {
@@ -24,7 +25,7 @@ class EmployeeController extends Controller
         ]);
     }
 
-    public function store(Request $request)
+    public function store(StoreEmployeeRequest $request)
     {
         $validated = $request->validate([
             'login'            => 'required|string|max:100|unique:employees,login',
@@ -60,7 +61,7 @@ class EmployeeController extends Controller
         ]);
     }
 
-    public function update(Request $request, string $id)
+    public function update(UpdateEmployeeRequest $request, string $id)
     {
         $employee = Employee::find($id);
 
@@ -90,7 +91,7 @@ class EmployeeController extends Controller
         ]);
     }
 
-    public function patch(Request $request, string $id)
+    public function patch(UpdateEmployeeRequest $request, string $id)
     {
         $employee = Employee::find($id);
 

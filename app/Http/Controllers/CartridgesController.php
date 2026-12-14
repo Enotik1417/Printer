@@ -3,7 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Cartridges;
-use Illuminate\Http\Request;
+use App\Http\Requests\Cartridge\StoreCartridgeRequest;
+use App\Http\Requests\Cartridge\UpdateCartridgeRequest;
 
 class CartridgesController extends Controller
 {
@@ -24,7 +25,7 @@ class CartridgesController extends Controller
         ]);
     }
 
-    public function store(Request $request)
+    public function store(StoreCartridgeRequest $request)
     {
         $validated = $request->validate([
             'brand'            => 'required|string|max:100',
@@ -58,7 +59,7 @@ class CartridgesController extends Controller
         ]);
     }
 
-    public function update(Request $request, string $id)
+    public function update(UpdateCartridgeRequest $request, string $id)
     {
         $cartridge = Cartridges::find($id);
 
@@ -83,7 +84,7 @@ class CartridgesController extends Controller
         ]);
     }
 
-    public function patch(Request $request, string $id)
+    public function patch(UpdateCartridgeRequest $request, string $id)
     {
         $cartridge = Cartridges::find($id);
 
@@ -115,5 +116,3 @@ class CartridgesController extends Controller
         return response()->noContent();
     }
 }
-
-

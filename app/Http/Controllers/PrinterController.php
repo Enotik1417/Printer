@@ -3,7 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Printer;
-use Illuminate\Http\Request;
+use App\Http\Requests\Printer\StorePrinterRequest;
+use App\Http\Requests\Printer\UpdatePrinterRequest;
 
 class PrinterController extends Controller
 {
@@ -24,7 +25,7 @@ class PrinterController extends Controller
         ]);
     }
 
-    public function store(Request $request)
+    public function store(StorePrinterRequest $request)
     {
         $validated = $request->validate([
             'brand'            => 'required|string|max:100',
@@ -60,7 +61,7 @@ class PrinterController extends Controller
         ]);
     }
 
-    public function update(Request $request, string $id)
+    public function update(UpdatePrinterRequest $request, string $id)
     {
         $printer = Printer::find($id);
 
@@ -87,7 +88,7 @@ class PrinterController extends Controller
         ]);
     }
 
-    public function patch(Request $request, string $id)
+    public function patch(UpdatePrinterRequest $request, string $id)
     {
         $printer = Printer::find($id);
 
@@ -113,11 +114,11 @@ class PrinterController extends Controller
             'data' => $printer
         ]);
     }
-   public function delete($id)
-        {
-            Printer::destroy($id);
 
-            return response()->noContent(); 
+    public function delete($id)
+    {
+        Printer::destroy($id);
 
-        }
+        return response()->noContent();
+    }
 }
